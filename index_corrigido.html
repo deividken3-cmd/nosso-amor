@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+
+<meta charset="UTF-8">
+<title>Nosso Amor ❤️</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+}
+
+body{
+
+background:linear-gradient(135deg,#ff5fa2,#ff99cc,#ffd1dc);
+overflow:hidden;
+height:100vh;
+
+}
+
+canvas{
+
+display:block;
+margin:auto;
+background:rgba(255,255,255,.15);
+border:5px solid white;
+margin-top:20px;
+border-radius:20px;
+
+}
+
+#info{
+
+position:absolute;
+top:15px;
+left:50%;
+transform:translateX(-50%);
+color:white;
+font-size:25px;
+font-weight:bold;
+text-shadow:2px 2px 4px black;
+
+}
+
+#msg{
+
+position:absolute;
+top:60px;
+width:100%;
+text-align:center;
+color:white;
+font-size:22px;
+font-weight:bold;
+transition:.5s;
+
+}
+
+#fim{
+
+display:none;
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:linear-gradient(#ff5fa2,#ff89b5);
+overflow:auto;
+text-align:center;
+color:white;
+
+}
+
+h1{
+
+margin-top:40px;
+font-size:60px;
+
+animation:pulse 2s infinite;
+
+}
+
+@keyframes pulse{
+
+50%{
+transform:scale(1.1);
+}
+
+}
+
+.slideshow{
+
+width:350px;
+height:450px;
+margin:auto;
+margin-top:30px;
+border-radius:20px;
+overflow:hidden;
+box-shadow:0 0 30px white;
+
+}
+
+.slideshow img{
+
+width:100%;
+height:100%;
+object-fit:cover;
+
+}
+
+.texto{
+
+max-width:900px;
+margin:auto;
+padding:30px;
+font-size:26px;
+line-height:1.8;
+
+}
+
+.heart{
+
+position:fixed;
+font-size:25px;
+animation:subir 6s linear infinite;
+
+}
+
+@keyframes subir{
+
+0%{
+
+transform:translateY(100vh);
+opacity:1;
+
+}
+
+100%{
+
+transform:translateY(-120vh);
+opacity:0;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div id="info">
+❤️ Corações: <span id="score">0</span>/10
+</div>
+
+<div id="msg">
+Colete todos os corações, meu amor ❤️
+</div>
+
+<canvas id="game" width="900" height="500"></canvas>
+
+<div id="fim">
+
+<h1>EU TE AMO ❤️</h1>
+
+<div class="slideshow">
+<img id="foto" src="fotos/1.jpg">
+</div>
+
+<div class="texto">
+
+<p>
+
+Você é a pessoa mais incrível que já apareceu na minha vida.
+
+❤️
+
+Cada sorriso seu ilumina meu dia.
+
+Cada abraço seu é meu lugar favorito.
+
+Cada momento ao seu lado vale mais do que qualquer coisa nesse mundo.
+
+<br><br>
+
+Obrigado por existir.
+
+Obrigado por cuidar de mim.
+
+Obrigado por fazer minha vida muito mais feliz.
+
+<br><br>
+
+Prometo continuar escolhendo você todos os dias.
+
+Hoje.
+
+Amanhã.
+
+E por toda a nossa história.
+
+❤️❤️❤️
+
+<br><br>
+
+Você é o amor da minha vida.
+
+💖
+
+</p>
+
+</div>
+
+<h2 style="padding-bottom:80px">
+Para sempre nós dois. ❤️
+</h2>
+
+</div>
+
+<audio id="somCoracao" preload="auto">
+    <source src="audio/pegar.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="musicaFinal" loop>
+    <source src="audio/musica.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+const canvas=document.getElementById("game");
+const ctx=canvas.getContext("2d");
+
+let player={
+x:50,
+y:250,
+size:35
+};
+
+let heart={};
+
+function novoCoracao(){
+
+heart.x=Math.random()*850+20;
+heart.y=Math.random()*450+20;
+
+}
+
+novoCoracao();
+
+let score=0;
+let podePegar = true;
+
+const somCoracao = document.getElementById("somCoracao");
+const musicaFinal = document.getElementById("musicaFinal");
+
+let jogoFinalizado = false;
+
+const mensagens=[
+
+"Você é meu mundo ❤️",
+"Meu coração é seu 💖",
+"Você me faz feliz 😍",
+"Você é minha princesa 👑",
+"Nosso amor é infinito ❤️",
+"Você é meu sonho realizado 💕",
+"Meu lugar favorito é ao seu lado 🥰",
+"Te amo mais a cada dia ❤️",
+"Você é meu destino 💞",
+"Agora veja minha surpresa ❤️"
+
+];
+
+document.addEventListener("keydown",(e)=>{
+
+if(e.key=="ArrowUp")player.y-=20;
+if(e.key=="ArrowDown")player.y+=20;
+if(e.key=="ArrowLeft")player.x-=20;
+if(e.key=="ArrowRight")player.x+=20;
+
+});
+
+function draw(){
+if(jogoFinalizado){return;}
+
+
+ctx.clearRect(0,0,900,500);
+
+ctx.font="35px Arial";
+ctx.fillText("❤️",player.x,player.y);
+
+ctx.font="30px Arial";
+ctx.fillText("💖",heart.x,heart.y);
+
+if (
+    podePegar &&
+    Math.abs(player.x - heart.x) < 30 &&
+    Math.abs(player.y - heart.y) < 30
+) {
+
+    podePegar = false;
+
+    score++;
+
+    document.getElementById("score").textContent = score;
+    document.getElementById("msg").textContent = mensagens[score - 1];
+
+    // toca o som sem travar caso dê erro
+    if (somCoracao) {
+        somCoracao.currentTime = 0;
+        somCoracao.play().catch(()=>{});
+    }
+
+    novoCoracao();
+
+    setTimeout(() => {
+        podePegar = true;
+    }, 200);
+
+    if (score >= 10) {
+
+        document.getElementById("fim").style.display = "block";
+
+        if (!jogoFinalizado) {
+            jogoFinalizado = true;
+            if (musicaFinal) musicaFinal.play().catch(()=>{});
+            chuva();
+        }
+    }
+
+}
+
+requestAnimationFrame(draw);
+
+}
+
+draw();
+
+let fotos = [
+"fotos/1.jpeg",
+"fotos/2.jpeg",
+"fotos/3.jpeg",
+"fotos/4.jpeg",
+"fotos/5.jpeg",
+"fotos/6.jpeg"
+];
+
+let atual=0;
+
+setInterval(()=>{
+
+atual++;
+
+if(atual>=fotos.length)atual=0;
+
+document.getElementById("foto").src=fotos[atual];
+
+},2500);
+
+function chuva(){
+
+setInterval(()=>{
+
+let h=document.createElement("div");
+
+h.className="heart";
+
+h.innerHTML="❤️";
+
+h.style.left=Math.random()*100+"vw";
+
+h.style.fontSize=(20+Math.random()*30)+"px";
+
+document.body.appendChild(h);
+
+setTimeout(()=>{
+
+h.remove();
+
+},6000);
+
+},150);
+
+}
+
+</script>
+</body>
+</html>
